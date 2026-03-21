@@ -50,6 +50,16 @@ router.post('/', async (req, res) => {
         price: req.body.price
     })
     await newProducts.save()
+
+    const inventorySchema = require('../schemas/inventories')
+    let newInventory = new inventorySchema({
+        product: newProducts._id,
+        stock: 0,
+        reserved: 0,
+        soldCount: 0
+    })
+    await newInventory.save()
+
     res.send(newProducts)
 })
 router.put('/:id', async (req, res) => {
