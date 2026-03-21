@@ -34,6 +34,18 @@
   - Ít nhất 1 chữ hoa, 1 chữ thường, 1 số, 1 ký tự đặc biệt
   - Không được trùng với `oldPassword`
 
+### 5. API Quản lý Sản phẩm & Kho hàng (Product & Inventory)
+
+| Method | Endpoint | Mô tả |
+|--------|----------|-------|
+| POST | `/api/v1/products` | Tạo sản phẩm mới (Tự động tạo document Inventory tương ứng) |
+| GET  | `/api/v1/inventories` | Lấy danh sách toàn bộ Inventory (kèm chi tiết Product) |
+| GET  | `/api/v1/inventories/:id` | Lấy chi tiết một thông tin Inventory theo ID |
+| POST | `/api/v1/inventories/add_stock` | Nhập thêm số lượng vào kho (truyền `product` ID và `quantity`) |
+| POST | `/api/v1/inventories/remove_stock` | Xuất bớt số lượng khỏi kho (truyền `product` ID và `quantity`) |
+| POST | `/api/v1/inventories/reservation` | Đặt trước (reserve) lượng hàng hóa tương ứng |
+| POST | `/api/v1/inventories/sold` | Xác nhận đã bán hàng hóa (cập nhật `soldCount`) |
+
 ---
 
 ## 🖼️ Hình ảnh minh họa
@@ -56,6 +68,55 @@
 `GET /api/v1/auth/me` → Yêu cầu Bearer Token
 
 ![Get Me API](images/me.png)
+
+---
+
+### Tạo Sản phẩm mới (Create Product)
+`POST /api/v1/products` → Tự động tạo `Inventory` tương ứng cho sản phẩm
+
+![Create Product](images/create_product.png)
+
+---
+
+### Xem danh sách Kho hàng (Get Inventories)
+`GET /api/v1/inventories`
+
+![Get Inventories](images/get_inventories.png)
+
+---
+
+### Chi tiết một Kho hàng (Get Inventory by ID)
+`GET /api/v1/inventories/:id`
+
+![Get Inventory](images/get_inventory.png)
+
+---
+
+### Nhập kho (Add Stock)
+`POST /api/v1/inventories/add_stock`
+
+![Add Stock](images/add_stock.png)
+
+---
+
+### Xuất kho (Remove Stock)
+`POST /api/v1/inventories/remove_stock`
+
+![Remove Stock](images/remove_stock.png)
+
+---
+
+### Đặt trước hàng hóa (Reservation)
+`POST /api/v1/inventories/reservation`
+
+![Reservation](images/reservation.png)
+
+---
+
+### Xác nhận đã bán (Sold)
+`POST /api/v1/inventories/sold`
+
+![Sold](images/sold.png)
 
 ---
 
